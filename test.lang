@@ -1,0 +1,144 @@
+// ==========================================
+// DECLARACION DE VARIABLES
+// ==========================================
+
+entero edad = 25;
+entero year = 2026;
+
+flotante altura = 1.75;
+flotante peso = 80.5;
+
+cadena nombre = "Mariano";
+
+booleano activo = verdadero;
+booleano admin = falso;
+
+
+// ==========================================
+// PRINTS INICIALES
+// ==========================================
+
+print(nombre);
+print(edad);
+print(altura);
+print(activo);
+
+
+// ==========================================
+// OPERACIONES ARITMETICAS
+// ==========================================
+
+entero suma = edad + 5;
+entero resta = edad - 3;
+entero multiplicacion = edad * 2;
+entero division = edad / 5;
+
+print(suma);
+print(resta);
+print(multiplicacion);
+print(division);
+
+
+// ==========================================
+// ASIGNACIONES
+// ==========================================
+
+edad = 30;
+activo = falso;
+
+print(edad);
+print(activo);
+
+
+// ==========================================
+// EXPRESIONES RELACIONALES
+// ==========================================
+
+print(edad > 18);
+print(edad < 18);
+
+print(edad >= 30);
+print(edad <= 30);
+
+print(edad == 30);
+print(edad != 20);
+
+
+// ==========================================
+// EXPRESIONES LOGICAS
+// ==========================================
+
+print(activo && admin);
+print(activo || admin);
+
+
+// ==========================================
+// IF SIMPLE
+// ==========================================
+
+if (edad >= 18) {
+
+    print("Es mayor de edad");
+
+}
+
+
+// ==========================================
+// IF - ELSE
+// ==========================================
+
+if (activo) {
+
+    print("Usuario activo");
+
+} else {
+
+    print("Usuario inactivo");
+
+}
+
+
+// ==========================================
+// SWITCH
+// ==========================================
+
+entero dia = 2;
+
+switch (dia) {
+
+    case 1:
+        print("Lunes");
+        break;
+
+    case 2:
+        print("Martes");
+        break;
+
+    case 3:
+        print("Miercoles");
+        break;
+
+    default:
+        print("Dia desconocido");
+}
+
+
+// ==========================================
+// SWITCH CON DEFAULT
+// ==========================================
+
+entero opcion = 99;
+
+switch (opcion) {
+
+    case 1:
+        print("Opcion 1");
+        break;
+
+    case 2:
+        print("Opcion 2");
+        break;
+
+    default:
+        print("Opcion invalida");
+}
