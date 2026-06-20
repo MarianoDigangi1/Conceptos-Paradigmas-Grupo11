@@ -50,7 +50,7 @@ public class SemanticAnalyzer extends LanguageBaseVisitor<String> {
                 !variableType.equals(expressionType)) {
 
             semanticError(
-                    "No se puede asignar un valor de tipo '" +
+                    "No se puede asignar a la variable '"+ variableName + "' un valor de tipo '" +
                             expressionType +
                             "' a una variable de tipo '" +
                             variableType +
