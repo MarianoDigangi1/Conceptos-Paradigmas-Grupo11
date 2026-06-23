@@ -237,14 +237,31 @@ public class SemanticAnalyzer extends LanguageBaseVisitor<String> {
                 case "+":
                 case "-":
                 case "*":
-                case "/":
-
                     if (!leftType.equals("entero") &&
                             !leftType.equals("flotante")) {
 
                         semanticError(
                                 "Operación aritmética inválida para tipo "
                                         + leftType
+                        );
+                    }
+
+                    return leftType;
+
+                case "/":
+                    if (!leftType.equals("entero") &&
+                            !leftType.equals("flotante")) {
+
+                        semanticError(
+                                "Operación aritmética inválida para tipo "
+                                        + leftType
+                        );
+                    }
+
+                    if (ctx.expression(1).literal() != null && ctx.expression(1).literal().INT() != null && ctx.expression(1).literal().INT().getText().equalsIgnoreCase("0")) {
+                        String leftText = ctx.expression(0).getText();
+                        semanticError(
+                                "No se puede dividir por cero para la variable '" + leftText + "'"
                         );
                     }
 
