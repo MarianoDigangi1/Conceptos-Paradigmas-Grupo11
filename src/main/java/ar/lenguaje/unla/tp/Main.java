@@ -1,14 +1,7 @@
 package ar.lenguaje.unla.tp;
 
-import org.antlr.v4.runtime.CharStream;
-import org.antlr.v4.runtime.CharStreams;
-import org.antlr.v4.runtime.CommonTokenStream;
+import org.antlr.v4.runtime.*;
 import org.antlr.v4.runtime.tree.ParseTree;
-
-import java.nio.file.Files;
-import java.nio.file.Paths;
-
-
 
 /**
  * Punto de entrada del intérprete.
@@ -22,7 +15,7 @@ import java.nio.file.Paths;
  *
  * Uso:
  *   mvn compile
- *   mvn exec:java -Dexec.args="test.lang"
+ *   mvn exec:java
  */
 public class Main {
 
@@ -30,7 +23,31 @@ public class Main {
 
         try {
 
-            CharStream input = CharStreams.fromFileName("test.lang");
+            /**
+             * "ejemplos/basico-tipo-datos-error-lexer.lang"
+             * "ejemplos/basico-tipo-datos-error-semantica.lang"
+             * "ejemplos/basico-tipo-datos-error-sintaxis.lang"
+             * "ejemplos/basico-tipo-datos-ok.lang"
+             * "ejemplos/comentarios-ok.lang"
+             * "ejemplos/condicionales-ok.lang"
+             * "ejemplos/division-por-cero-error-semantico.lang"
+             * "ejemplos/expresiones-error-semantico.lang"
+             * "ejemplos/expresiones-ok.lang"
+             * "ejemplos/switch-error-semantico.lang"
+             * "ejemplos/switch-ok.lang"
+             */
+
+            //inicia en caso de que no se corra por comando un source por defecto.
+            String sourceFile = args.length > 0 ? args[0] : "ejemplos/basico-tipo-datos-ok.lang";
+
+            CharStream input = CharStreams.fromFileName(sourceFile);
+
+            System.out.println("\nEjecutando archivo: " + sourceFile);
+
+            SyntaxErrorListener syntaxErrorListener =
+                    new SyntaxErrorListener();
+            LexicalErrorListener lexicalErrorListener =
+                    new LexicalErrorListener();
 
             /*
              * ==========================================
@@ -39,6 +56,9 @@ public class Main {
              */
             LanguageLexer lexer =
                     new LanguageLexer(input);
+
+            lexer.removeErrorListeners();
+            lexer.addErrorListener(lexicalErrorListener);
 
             CommonTokenStream tokens =
                     new CommonTokenStream(lexer);
@@ -51,8 +71,25 @@ public class Main {
             LanguageParser parser =
                     new LanguageParser(tokens);
 
+            parser.removeErrorListeners();
+            parser.addErrorListener(syntaxErrorListener);
+
             ParseTree tree =
                     parser.program();
+
+            if (lexicalErrorListener.hasLexicalErrors()) {
+
+                System.out.println(
+                        "\nSe obtuvieron errores léxicos. No se ejecuta el análisis sintáctico, semántico ni la interpretación."
+                );
+
+                return;
+            }
+
+            if (syntaxErrorListener.hasSyntaxErrors() || parser.getNumberOfSyntaxErrors() > 0) {
+                System.out.println("\nSe encontraron errores sintácticos. No se ejecuta el análisis semántico ni la interpretación.");
+                return;
+            }
 
             /*
              * ==========================================
@@ -124,6 +161,36 @@ public class Main {
             );
 
             e.printStackTrace();
+        }
+    }
+
+    private static final class LexicalErrorListener extends BaseErrorListener {
+        private boolean hasLexicalErrors;
+
+        @Override
+        public void syntaxError(Recognizer<?, ?> recognizer, Object offendingSymbol, int line, int charPositionInLine,
+                        String msg, RecognitionException e) {
+            hasLexicalErrors = true;
+            System.err.println("[ERROR LEXICO] linea " + line + ":" + charPositionInLine + " " + msg);
+        }
+
+        public boolean hasLexicalErrors() {
+            return hasLexicalErrors;
+        }
+    }
+
+    private static final class SyntaxErrorListener extends BaseErrorListener {
+            private boolean hasSyntaxErrors;
+
+        @Override
+        public void syntaxError(Recognizer<?, ?> recognizer, Object offendingSymbol, int line, int charPositionInLine,
+                                String msg, RecognitionException e) {
+            hasSyntaxErrors = true;
+            System.err.println("[ERROR SINTACTICO] linea " + line + ":" + charPositionInLine + " " + msg);
+        }
+
+        public boolean hasSyntaxErrors() {
+            return hasSyntaxErrors;
         }
     }
 }
