@@ -1,0 +1,10 @@
+// comentario sobre linea
+entero edad = 25; // comentario al final de linea
+
+// inicio
+// ..
+// Fin comentario
+cadena nombre = "Marcelo"; // comentario sobre la variable
+
+print(edad);
+print(nombre);

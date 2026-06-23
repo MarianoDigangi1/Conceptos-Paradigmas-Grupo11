@@ -1,0 +1,18 @@
+entero edad = 17;
+booleano activo = falso;
+
+if (edad >= 18) {
+    print("Es mayor de edad");
+} else {
+    print("Es menor de edad");
+}
+
+if(activo){
+    print("Usuario activo");
+} else {
+    print("Usuario inactivo");
+}
+
+if(edad == 18) {
+    print("El usuario tiene 18 años");
+}

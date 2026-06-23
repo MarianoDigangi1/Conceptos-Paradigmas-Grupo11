@@ -1,0 +1,39 @@
+entero dia = 2;
+
+switch (dia) {
+    case 1:
+        print("Lunes");
+        break;
+    case 2:
+        print("Martes");
+        break;
+    case 3:
+        print("Miercoles");
+        break;
+}
+
+entero opcion = 99;
+
+switch (opcion) {
+    case 1:
+        print("Opcion 1");
+        break;
+    case 2:
+        print("Opcion 2");
+        break;
+    default:
+        print("Opcion invalida");
+}
+
+cadena colorElegido = "Fucsia";
+
+switch (colorElegido) {
+    case "rojo":
+        print("Color rojo");
+        break;
+    case "azul":
+        print("Color azul");
+        break;
+    default:
+        print("Color desconocido");
+}

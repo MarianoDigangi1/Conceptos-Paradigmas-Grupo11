@@ -1,0 +1,2 @@
+entero numeroA = 10;
+entero numberoB = numeroA/0;

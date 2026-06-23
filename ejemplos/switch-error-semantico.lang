@@ -1,0 +1,13 @@
+entero numero = 1;
+
+switch (numero) {
+    case 1:
+        print("Uno");
+        break;
+    case 1:
+        print("Otro uno");
+        break;
+    case "hola":
+        print("Tipo incompatible");
+        break;
+}

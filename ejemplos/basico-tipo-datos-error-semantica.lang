@@ -1,0 +1,9 @@
+entero edad = "veinticinco";
+cadena nombre = "Mariano";
+booleano activo = verdadero;
+flotante altura = 1.75;
+
+print(nombre);
+print(edad);
+print(altura);
+print(activo);

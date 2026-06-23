@@ -1,0 +1,24 @@
+entero edad = 25;
+flotante promedio = 10.5;
+booleano activo = verdadero;
+booleano admin = falso;
+
+entero suma = edad + 5;
+entero resta = edad - 3;
+entero multiplicacion = edad * 2;
+entero division = edad / 5;
+
+print(suma);
+print(resta);
+print(multiplicacion);
+print(division);
+
+print(edad > 18);
+print(edad < 18);
+print(edad >= 25);
+print(edad <= 30);
+print(edad == 25);
+print(edad != 20);
+
+print(activo && admin);
+print(activo || admin);

@@ -1,0 +1,8 @@
+entero edad = 25;
+booleano activo = verdadero;
+cadena nombre = "marcelo";
+
+entero resultado = edad+activo;
+booleano check = edad && activo;
+entero division = edad/0;
+entero numero = nombre;
