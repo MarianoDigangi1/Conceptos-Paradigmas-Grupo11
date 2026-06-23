@@ -241,20 +241,31 @@ public class Interpreter extends LanguageBaseVisitor<Object>{
             switch (op) {
 
                 case "+":
-                    return ((Number) left).doubleValue()
-                            + ((Number) right).doubleValue();
+                    if(left instanceof Integer & right instanceof Integer) {
+                      return ((Integer) left) + ((Integer) right);
+                    }
+                    return ((Number) left).doubleValue() + ((Number) right).doubleValue();
 
                 case "-":
+                    if(left instanceof Integer & right instanceof Integer) {
+                        return ((Integer) left) - ((Integer) right);
+                    }
                     return ((Number) left).doubleValue()
                             - ((Number) right).doubleValue();
 
                 case "*":
+                    if(left instanceof Integer & right instanceof Integer) {
+                        return ((Integer) left) * ((Integer) right);
+                    }
                     return ((Number) left).doubleValue()
                             * ((Number) right).doubleValue();
 
                 case "/":
-                    return ((Number) left).doubleValue()
-                            / ((Number) right).doubleValue();
+                    double divisor = ((Number) right).doubleValue();
+                    if(divisor == 0) {
+                        throw new RuntimeException("[ERROR] No se puede dividir por cero");
+                    }
+                    return ((Number) left).doubleValue() / divisor;
 
                 case ">":
                     return ((Number) left).doubleValue()
