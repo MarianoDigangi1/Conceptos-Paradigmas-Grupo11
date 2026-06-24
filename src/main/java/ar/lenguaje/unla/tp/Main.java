@@ -22,65 +22,44 @@ public class Main {
     public static void main(String[] args) {
 
         try {
-
-            /**
-             * "ejemplos/basico-tipo-datos-error-lexer.lang"
-             * "ejemplos/basico-tipo-datos-error-semantica.lang"
-             * "ejemplos/basico-tipo-datos-error-sintaxis.lang"
-             * "ejemplos/basico-tipo-datos-ok.lang"
-             * "ejemplos/comentarios-ok.lang"
-             * "ejemplos/condicionales-ok.lang"
-             * "ejemplos/division-por-cero-error-semantico.lang"
-             * "ejemplos/expresiones-error-semantico.lang"
-             * "ejemplos/expresiones-ok.lang"
-             * "ejemplos/switch-error-semantico.lang"
-             * "ejemplos/switch-ok.lang"
-             */
-
             //inicia en caso de que no se corra por comando un source por defecto.
-            String sourceFile = args.length > 0 ? args[0] : "ejemplos/basico-tipo-datos-ok.lang";
+            String sourceFile = args.length > 0 ? args[0] : "ejemplos/switch-error-lexer.lang";
 
             CharStream input = CharStreams.fromFileName(sourceFile);
 
             System.out.println("\nEjecutando archivo: " + sourceFile);
 
-            SyntaxErrorListener syntaxErrorListener =
-                    new SyntaxErrorListener();
-            LexicalErrorListener lexicalErrorListener =
-                    new LexicalErrorListener();
+            SyntaxErrorListener syntaxErrorListener = new SyntaxErrorListener();
+            LexicalErrorListener lexicalErrorListener = new LexicalErrorListener();
 
             /*
              * ==========================================
              * Lexer
              * ==========================================
              */
-            LanguageLexer lexer =
-                    new LanguageLexer(input);
+            LanguageLexer lexer = new LanguageLexer(input);
 
             lexer.removeErrorListeners();
             lexer.addErrorListener(lexicalErrorListener);
 
-            CommonTokenStream tokens =
-                    new CommonTokenStream(lexer);
+            CommonTokenStream tokens = new CommonTokenStream(lexer);
 
             /*
              * ==========================================
              * Parser
              * ==========================================
              */
-            LanguageParser parser =
-                    new LanguageParser(tokens);
+            LanguageParser parser = new LanguageParser(tokens);
 
             parser.removeErrorListeners();
             parser.addErrorListener(syntaxErrorListener);
 
-            ParseTree tree =
-                    parser.program();
+            ParseTree tree = parser.program();
 
             if (lexicalErrorListener.hasLexicalErrors()) {
 
                 System.out.println(
-                        "\nSe obtuvieron errores léxicos. No se ejecuta el análisis sintáctico, semántico ni la interpretación."
+                        "\nSe obtuvieron errores léxicos. No se ejecuta el semántico ni la interpretación."
                 );
 
                 return;
@@ -97,9 +76,7 @@ public class Main {
              * ==========================================
              */
             System.out.println("\n=== ARBOL SINTACTICO ===");
-            System.out.println(
-                    tree.toStringTree(parser)
-            );
+            System.out.println(tree.toStringTree(parser));
 
             /*
              * ==========================================
