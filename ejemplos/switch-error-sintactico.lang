@@ -1,0 +1,13 @@
+entero dia = 2;
+
+switch (dia) {
+    case 1:
+        imprimir("Lunes");
+        break;
+    case 2:
+        imprimir("Martes");
+        break;
+    case 3@:
+        imprimir("Miercoles");
+        break;
+}

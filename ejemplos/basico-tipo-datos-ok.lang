@@ -1,9 +1,2 @@
-entero edad = 25;
-cadena nombre = "Mariano";
-booleano activo = verdadero;
-flotante altura = 1.75;
-
-print(nombre);
+entero edad = (100/0);
 print(edad);
-print(altura);
-print(activo);
